@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اسم شركتك — حلول برمجية مبتكرة</title>
+  <meta name="description" content="شركة برمجة تقدم خدمات تطوير ويب وتطبيقات ومشاريع برمجية مخصصة. تصميم حديث، أداء عالي، ودعم متواصل." />
+  <meta name="keywords" content="برمجة, تطوير مواقع, تطبيقات موبايل, حلول برمجية, شركات تقنية" />
+  <meta name="author" content="اسم شركتك" />
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Google Font (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1620;
+      --muted:#9aa6b2;
+      --accent:#4f9eff;
+      --glass: rgba(255,255,255,0.04);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(79,158,255,0.06), transparent),
+                  linear-gradient(180deg, rgba(255,255,255,0.01), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    /* Loading bar */
+    #loading-bar {
+      position: fixed; top:0; left:0; height:4px; width:0%;
+      background: linear-gradient(90deg,var(--accent), #7bd1ff);
+      z-index:3000; transition: width 1.2s ease, opacity .5s ease;
+    }
+
+    /* Navbar */
+    .navbar { background: rgba(10,14,18,0.7); backdrop-filter: blur(6px); }
+    .navbar-brand{ font-weight:800; color:var(--accent) !important; }
+    .nav-link{ color:var(--muted) !important; transition: color .2s; }
+    .nav-link:hover{ color:#fff !important; }
+
+    /* Hero */
+    .hero {
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      padding-top:80px;
+    }
+    .hero .left { padding: 30px; }
+    .hero .sm-badge{
+      display:inline-block; padding:6px 10px; border-radius:999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      color:var(--accent); font-weight:700; margin-bottom:18px;
+      box-shadow: 0 4px 20px rgba(79,158,255,0.06), inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .hero h1{ font-size:2.8rem; line-height:1.05; margin-bottom:16px; }
+    .hero p.lead{ color:var(--muted); font-size:1.05rem; margin-bottom:22px; }
+
+    /* CTA */
+    .btn-primary {
+      background: linear-gradient(90deg,var(--accent), #6fb7ff);
+      border: none;
+      box-shadow: 0 8px 30px rgba(79,158,255,0.08);
+    }
+
+    /* sections */
+    section{ padding:80px 0; }
+    .section-title{ color:#fff; font-weight:700; margin-bottom:28px; }
+    .muted{ color:var(--muted); }
+
+    /* cards */
+    .card-dark{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .card-dark:hover{ transform: translateY(-10px); box-shadow: 0 30px 60px rgba(2,6,23,0.6); }
+
+    /* team */
+    .avatar{
+      width:96px; height:96px; border-radius:12px; object-fit:cover; border: 2px solid rgba(255,255,255,0.04);
+    }
+
+    /* testimonials */
+    .quote { font-size:1rem; color:var(--muted); }
+
+    /* FAQ */
+    .faq-item { background:var(--card); border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.02); }
+
+    /* portfolio images */
+    .portfolio img { border-radius:10px; transition: transform .4s ease; }
+    .portfolio img:hover{ transform: scale(1.03); }
+
+    /* back to top */
+    #backToTop{ position:fixed; left:20px; bottom:20px; z-index:2500; display:none; border-radius:50%; padding:10px 12px; box-shadow:0 10px 30px rgba(2,6,23,0.6); }
+
+    /* reveal animations */
+    .reveal { opacity:0; transform: translateY(20px) scale(.995); transition: all .7s cubic-bezier(.2,.9,.3,1); will-change: opacity, transform; }
+    .reveal.show { opacity:1; transform: translateY(0) scale(1); }
+
+    /* responsive tweaks */
+    @media (max-width:768px){
+      .hero h1{ font-size:1.9rem; }
+      .hero{ padding-top:100px; min-height:70vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading bar -->
+  <div id="loading-bar"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">اسم شركتك</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">مميزاتنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#team">الفريق</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">أعمالنا</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">تواصل</a></li>
+          <li class="nav-item ms-3"><a class="btn btn-sm btn-outline-light" href="#contact">اطلب عرض</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 left reveal">
+          <div class="sm-badge">حلول برمجية • تطوير عالي الأداء</div>
+          <h1>نحو برمجيات أسرع، ذكية، وقابلة للتوسع</h1>
+          <p class="lead muted">نطور تطبيقات ومواقع مخصصة لشركات ونظم أعمال ذكية باستخدام أحدث تقنيات الويب والـ Cloud وذكاء اصطناعي.</p>
+          <div class="d-flex gap-2">
+            <a href="#services" class="btn btn-primary btn-lg">اطلب عرض</a>
+            <a href="#portfolio" class="btn btn-outline-light btn-lg">شاهد أعمالنا</a>
+          </div>
+          <div class="mt-4 muted">خبرة + تنفيذ سريع + دعم طويل الأمد</div>
+        </div>
+
+        <div class="col-lg-6 text-center reveal">
+          <div class="card card-dark p-3" style="border-radius:18px;">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="coding" class="img-fluid rounded" />
+            <div class="p-3 text-start">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-1">مشروع نموذجي</h5>
+                  <div class="muted" style="font-size:.95rem">نظام إدارة ذكي للشركات</div>
+                </div>
+                <div class="text-end">
+                  <span class="badge bg-dark text-muted">JavaScript • Node • React</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 reveal">
+          <h2 class="section-title">من نحن</h2>
+          <p class="muted">نحن فريق من مطورين ومهندسين نظم متخصصين في بناء حلول برمجية مخصصة، نساعد الشركات في أتمتة العمليات، بناء منتجات رقمية قابلة للتوسع، وتطبيقات تستخدم أفضل ممارسات الأمان والأداء.</p>
+          <ul class="list-unstyled muted">
+            <li>• خبرة في بناء SaaS، منصات إلكترونية، وتطبيقات موبايل.</li>
+            <li>• تكامل مع السحابة، قواعد بيانات عالية الأداء، وCI/CD.</li>
+            <li>• نهج يركز على العميل وتجربة المستخدم (UX).</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-light mt-3">تواصل معنا الآن</a>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card card-dark p-3 h-100">
+                <h5>حلول مخصصة</h5>
+                <p class="muted mb-0">برمجة حسب احتياجات عملك بدلاً من حلول جاهزة.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-dark p-3 h-100">
+                <h5>أمن وسياسة نشر</h5>
+                <p class="muted mb-0">نطبق معايير الأمان ونسهّل نشر التحديثات بدون توقف.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-dark p-3 h-100">
+                <h5>سرعة التنفيذ</h5>
+                <p class="muted mb-0">خطة تنفيذ واضحة ونسلم نسخ تجريبية بسرعة.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card card-dark p-3 h-100">
+                <h5>دعم طويل الأمد</h5>
+                <p class="muted mb-0">صيانة مستمرة وتحسينات دورية لمنتجك.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="bg-dark" style="background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);">
+    <div class="container">
+      <h2 class="section-title reveal">خدماتنا</h2>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4 h-100">
+            <i class="bi bi-laptop fs-1 text-info"></i>
+            <h5 class="mt-3">تطوير ويب متقدم</h5>
+            <p class="muted">تطبيقات ويب باستخدام React/Vue/Next.js مع بنية أداء وسرعة تحميل ممتازة.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4 h-100">
+            <i class="bi bi-phone fs-1 text-info"></i>
+            <h5 class="mt-3">تطبيقات موبايل</h5>
+            <p class="muted">تطبيقات أصلية وهجينة (React Native / Flutter) مع تجربة مستخدم مميزة.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4 h-100">
+            <i class="bi bi-cloud-arrow-up fs-1 text-info"></i>
+            <h5 class="mt-3">بنية سحابية & DevOps</h5>
+            <p class="muted">نشر آمن، CI/CD، وسحابات مرنة على AWS / GCP / Azure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title reveal">مميزاتنا</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 reveal">
+          <ul class="list-unstyled">
+            <li class="mb-3">
+              <h5>قابلية التوسع</h5>
+              <p class="muted">تصميم معماريات قابلة للتوسع مع ازاحة نقاط الاختناق.</p>
+            </li>
+            <li class="mb-3">
+              <h5>مراقبة الأداء</h5>
+              <p class="muted">لوحات مراقبة ودلالات أداء لحل المشاكل بسرعة.</p>
+            </li>
+            <li class="mb-3">
+              <h5>تكامل ذكي</h5>
+              <p class="muted">ربط مع أنظمة الدفع، APIs، ونظم CRM بسهولة.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="card card-dark p-3">
+            <img src="https://images.unsplash.com/photo-1526378728002-94b3d1c4b0e6?auto=format&fit=crop&w=1400&q=80" alt="feature" class="img-fluid rounded" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="bg-dark" style="padding-top:60px;">
+    <div class="container">
+      <h2 class="section-title reveal text-center">فريق العمل</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-sm-6 col-md-4 reveal">
+          <div class="card card-dark text-center p-4">
+            <img class="avatar mb-3 mx-auto" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="member">
+            <h6 class="mb-0">أحمد سامي</h6>
+            <small class="muted">مهندس برمجيات أول</small>
+            <p class="muted mt-2">خبرة في بنية Microservices وتطبيقات الوقت الحقيقي.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 reveal">
+          <div class="card card-dark text-center p-4">
+            <img class="avatar mb-3 mx-auto" src="https://images.unsplash.com/photo-1545996124-1b55d0b9f979?auto=format&fit=crop&w=400&q=80" alt="member2">
+            <h6 class="mb-0">منى عز</h6>
+            <small class="muted">مصممة UX/UI</small>
+            <p class="muted mt-2">تصميم واجهات مستخدم منظمة وتجارب مريحة وسهلة.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-4 reveal">
+          <div class="card card-dark text-center p-4">
+            <img class="avatar mb-3 mx-auto" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=400&q=80" alt="member3">
+            <h6 class="mb-0">محمد خالد</h6>
+            <small class="muted">مهندس DevOps</small>
+            <p class="muted mt-2">هندسة نشر وتحسين أداء وعمليات CI/CD.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title reveal">أعمال مختارة</h2>
+      <div class="row g-3 portfolio">
+        <div class="col-md-4 reveal"><img src="https://picsum.photos/600/400?1" alt="proj1" class="img-fluid shadow-sm"></div>
+        <div class="col-md-4 reveal"><img src="https://picsum.photos/600/400?2" alt="proj2" class="img-fluid shadow-sm"></div>
+        <div class="col-md-4 reveal"><img src="https://picsum.photos/600/400?3" alt="proj3" class="img-fluid shadow-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="bg-dark">
+    <div class="container">
+      <h2 class="section-title reveal text-center">آراء العملاء</h2>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4">
+            <p class="quote">"فريق محترف نفّذ مشروعنا في الوقت المحدد وبجودة ممتازة."</p>
+            <div class="d-flex align-items-center mt-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80" alt="c1" class="avatar">
+              <div class="ms-3">
+                <strong>سارة عطا</strong><br><small class="muted">مديرة منتجات</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4">
+            <p class="quote">"دعم ممتاز وتواصل مستمر. أنصح بهم لأي شركة تبحث عن شريك تقني."</p>
+            <div class="d-flex align-items-center mt-3">
+              <img src="https://images.unsplash.com/photo-1545996124-1b55d0b9f979?auto=format&fit=crop&w=80&q=80" alt="c2" class="avatar">
+              <div class="ms-3">
+                <strong>أحمد فهمي</strong><br><small class="muted">مالك شركة</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="card card-dark p-4">
+            <p class="quote">"أفكار مبتكرة وتنفيذ فوق المتوقع. نتائج واضحة بعد الإطلاق."</p>
+            <div class="d-flex align-items-center mt-3">
+              <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=80&q=80" alt="c3" class="avatar">
+              <div class="ms-3">
+                <strong>محمود نبيل</strong><br><small class="muted">رائد أعمال</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title reveal">الأسئلة الشائعة</h2>
+      <div class="row g-3">
+        <div class="col-md-6 reveal">
+          <div class="faq-item">
+            <h6>كم يستغرق تطوير مشروع متوسط؟</h6>
+            <p class="muted">يعتمد على المتطلبات، لكن عادة بين 4 إلى 12 أسبوعاً للمشاريع المتوسطة.</p>
+          </div>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="faq-item">
+            <h6>ما هي طرق التسعير لديكم؟</h6>
+            <p class="muted">نقدّم عروض سعر بالساعة أو بعقد ثابت حسب طبيعة المشروع.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-dark">
+    <div class="container">
+      <h2 class="section-title reveal">تواصل معنا</h2>
+      <div class="row g-4">
+        <div class="col-md-6 reveal">
+          <form class="card card-dark p-4">
+            <div class="mb-3">
+              <label class="form-label">الاسم</label>
+              <input type="text" class="form-control bg-transparent text-white" placeholder="اسمك الكامل">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control bg-transparent text-white" placeholder="email@domain.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">الرسالة</label>
+              <textarea class="form-control bg-transparent text-white" rows="5" placeholder="كيف نقدر نساعدك؟"></textarea>
+            </div>
+            <button class="btn btn-primary">أرسل الطلب</button>
+          </form>
+        </div>
+        <div class="col-md-6 reveal">
+          <div class="card card-dark p-4">
+            <h5>معلومات الاتصال</h5>
+            <p class="muted mb-1"><i class="bi bi-geo-alt me-2"></i> القاهرة - مصر</p>
+            <p class="muted mb-1"><i class="bi bi-telephone me-2"></i> +20 100 000 0000</p>
+            <p class="muted"><i class="bi bi-envelope me-2"></i> info@yourcompany.com</p>
+            <hr>
+            <h6 class="mb-2">ساعات العمل</h6>
+            <p class="muted">السبت - الخميس: 9 صباحًا - 6 مساءً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 text-center" style="border-top:1px solid rgba(255,255,255,0.03);">
+    <div class="container muted">
+      © <span id="year"></span> اسم شركتك — جميع الحقوق محفوظة
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="btn btn-primary"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Loading bar animation on load
+    const loadingBar = document.getElementById('loading-bar');
+    window.addEventListener('load', () => {
+      setTimeout(()=> loadingBar.style.width = '90%', 80);
+      setTimeout(()=> loadingBar.style.width = '100%', 800);
+      setTimeout(()=> loadingBar.style.opacity = '0', 1400);
+    });
+
+    // Smooth reveal on scroll using IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => obs.observe(el));
+
+    // Back to top button show/hide
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (document.documentElement.scrollTop > 300) backBtn.style.display = 'block';
+      else backBtn.style.display = 'none';
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: Smooth close of mobile menu when clicking a link
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const bsCollapse = bootstrap.Collapse.getInstance(document.getElementById('nav'));
+        if (bsCollapse) bsCollapse.hide();
+      });
+    });
+  </script>
+</body>
+</html>
+<style>
+    body {
+  font-family: "Cairo", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* البانر */
+.hero-section {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+/* تحسين الشكل */
+h2 {
+  color: #0d6efd;
+}
+
+.card {
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+</style>
+</html>
